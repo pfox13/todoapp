@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои задачи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Мои задачи</h1>
+
+        <!-- Общий прогресс -->
+        <div class="progress-container">
+            <div class="progress-label">
+                Общий прогресс: <span id="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Поиск и фильтры -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
+            <button class="filter-btn" onclick="setFilter('active', this)">Активные</button>
+            <button class="filter-btn" onclick="setFilter('completed', this)">Завершённые</button>
+            <input id="search-input" type="text" placeholder="Поиск задач..." oninput="render()">
+        </div>
+
+        <button class="add-section-btn" onclick="addSection()">+ Добавить раздел</button>
+
+        <!-- Здесь JavaScript будет показывать разделы -->
+        <div id="board" class="board"></div>
+    </div>
+
+    <!-- Окно для ввода названия -->
+    <div id="input-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modal-title">Название</h3>
+            <input id="modal-input" type="text" placeholder="Введите название">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeInputModal()">Отмена</button>
+                <button class="btn-save" onclick="saveInput()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно подтверждения удаления -->
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Подтверждение</h3>
+            <p id="confirm-text">Удалить элемент?</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeConfirmModal()">Отмена</button>
+                <button class="btn-delete" onclick="deleteItem()">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
